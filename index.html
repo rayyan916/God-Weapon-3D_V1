@@ -6,17 +6,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>神兵玄奇無雙 — 森羅絕域篇</title>
+  <title>神兵玄奇無雙 v5 — 雙俠四兵・雙關領主版</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="game-root">
-    <!-- 橫屏提示（直屏時顯示，亦可點擊強制遊玩） -->
+    <!-- 橫屏提示 -->
     <div id="rotate-overlay" class="overlay hidden">
       <div class="rotate-card">
         <div class="rotate-icon">📱↻</div>
         <h2>請橫置手機／平板遊玩</h2>
-        <p>《神兵玄奇無雙》採用橫向無雙戰鬥操作，橫置裝置可獲得最佳多點觸控與視野體驗。</p>
+        <p>《神兵玄奇無雙》採用橫向無雙戰鬥操作，橫置裝置將自動縮小畫面以呈現完整角色與戰場環境。</p>
         <button id="btn-dismiss-rotate" class="btn-secondary">仍要繼續</button>
       </div>
     </div>
@@ -26,21 +26,22 @@
       <div class="title-bg"></div>
       <div class="title-vignette"></div>
       <div class="title-stage">
+        <img src="assets/yanshen_idle.png" alt="炎神" class="title-yanshen" draggable="false" />
         <img src="assets/boss_idle.png" alt="凶閻王" class="title-boss" draggable="false" />
         <img src="assets/portrait_wentian.png" alt="南宮問天" class="title-hero" draggable="false" />
-        <img src="assets/weapon_tianjing.png" alt="天晶" class="title-weapon" draggable="false" />
+        <img src="assets/portrait_xiedi.png" alt="玄天邪帝" class="title-xiedi" draggable="false" />
       </div>
       <div class="title-content">
-        <div class="title-badge">3D 無雙動作 RPG・HTML5 橫向手機版</div>
+        <div class="title-badge">3D 無雙動作 RPG・HTML5 橫向手機版 v5</div>
         <h1 class="game-logo">神兵玄奇<span>無雙</span></h1>
-        <p class="game-subtitle">第一篇章・勇闖森羅絕域</p>
+        <p class="game-subtitle">森羅絕域 × 拜火山莊・雙俠四兵激戰</p>
         <div class="title-actions">
           <button id="btn-start-new" class="btn-primary pulse">開始遊戲</button>
           <button id="btn-load-save" class="btn-secondary hidden">讀取進度</button>
         </div>
         <div id="save-preview" class="save-preview hidden"></div>
         <div class="title-hints">
-          支援 iPhone / iPad 多點觸控防誤縮放 ｜ 電腦鍵盤：WASD移動・Space二段跳・J輕攻・K重攻・L擋格・U必殺
+          自動響應手機橫屏廣角縮放 ｜ iPhone / iPad 多點觸控防誤放大 ｜ 電腦：WASD・Space二段跳・J輕・K重・L擋・U/I必殺
         </div>
       </div>
     </section>
@@ -56,55 +57,94 @@
       <div class="select-grid">
         <!-- 角色區 -->
         <div class="select-panel">
-          <h3 class="panel-title">出戰俠客</h3>
+          <h3 class="panel-title">出戰俠客（點選切換）</h3>
           <div class="card-row">
-            <div class="select-card selected" data-hero="wentian">
+            <div class="select-card selected" id="card-hero-wentian" data-hero="wentian">
               <div class="card-img-wrap">
                 <img src="assets/portrait_wentian.png" alt="南宮問天" draggable="false" />
               </div>
               <div class="card-info">
-                <div class="card-name">南宮問天 <span class="tag-gold">主戰</span></div>
-                <div class="card-desc">武林盟主，身負正氣與絕世刀劍天賦，善使連續快斬與二段輕功。</div>
+                <div class="card-name">南宮問天 <span class="tag-gold">武林盟主</span></div>
+                <div class="card-desc">正氣凜然，可自由配戴天神兵「天晶」或醫毒神兵「神農尺」。</div>
                 <div class="stat-bars">
                   <div class="stat-line"><span>武力</span><div class="bar"><i style="width:92%"></i></div></div>
                   <div class="stat-line"><span>身法</span><div class="bar"><i style="width:88%"></i></div></div>
-                  <div class="stat-line"><span>無雙</span><div class="bar"><i style="width:95%"></i></div></div>
+                  <div class="stat-line"><span>續戰</span><div class="bar"><i style="width:94%"></i></div></div>
                 </div>
               </div>
             </div>
-            <div class="select-card locked">
-              <div class="lock-badge">日後更新</div>
+
+            <div class="select-card" id="card-hero-xiedi" data-hero="xiedi">
+              <div class="card-img-wrap">
+                <img src="assets/portrait_xiedi.png" alt="玄天邪帝" draggable="false" />
+              </div>
               <div class="card-info">
-                <div class="card-name">玄天邪帝</div>
-                <div class="card-desc">預留擴充角色欄位，完成森羅絕域篇後陸續開放。</div>
+                <div class="card-name">玄天邪帝 <span class="tag-purple">雙兵魔尊</span></div>
+                <div class="card-desc">雙手同持「星宿劫＋疚瘋」，兼備減速與精神攻擊，坐擁兩招獨立必殺技！</div>
+                <div class="stat-bars">
+                  <div class="stat-line"><span>武力</span><div class="bar purple"><i style="width:97%"></i></div></div>
+                  <div class="stat-line"><span>身法</span><div class="bar purple"><i style="width:95%"></i></div></div>
+                  <div class="stat-line"><span>控場</span><div class="bar purple"><i style="width:98%"></i></div></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 神兵區 -->
+        <!-- 神兵區（依角色動態切換可選兵器） -->
         <div class="select-panel">
-          <h3 class="panel-title">配戴神兵</h3>
-          <div class="card-row">
-            <div class="select-card selected" data-weapon="tianjing">
+          <h3 class="panel-title" id="weapon-panel-title">配戴神兵（南宮問天專屬）</h3>
+
+          <!-- 南宮問天的武器清單：天晶 / 神農尺 -->
+          <div class="card-row" id="weapons-wentian">
+            <div class="select-card selected" id="card-wpn-tianjing" data-weapon="tianjing">
               <div class="card-img-wrap weapon-wrap">
                 <img src="assets/weapon_tianjing.png" alt="天晶" draggable="false" />
               </div>
               <div class="card-info">
                 <div class="card-name">天晶（聖劍） <span class="tag-cyan">天神兵</span></div>
-                <div class="card-desc">女媧補天遺石所鑄，斬妖除魔！必殺技「天晶劍訣」可持續 15 秒狂斬連擊。</div>
-                <div class="stat-bars">
-                  <div class="stat-line"><span>威力</span><div class="bar cyan"><i style="width:96%"></i></div></div>
-                  <div class="stat-line"><span>範圍</span><div class="bar cyan"><i style="width:90%"></i></div></div>
-                  <div class="stat-line"><span>破防</span><div class="bar cyan"><i style="width:88%"></i></div></div>
+                <div class="card-desc">高攻大範圍破防！必殺技「天晶劍訣」持續 15 秒青金劍氣狂斬。</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-cyan">⚔ 高威力破防</span>
+                  <span class="pill-gold">⚡ 天晶劍訣</span>
                 </div>
               </div>
             </div>
-            <div class="select-card locked">
-              <div class="lock-badge">日後更新</div>
+
+            <div class="select-card" id="card-wpn-shennong" data-weapon="shennong">
+              <div class="card-img-wrap weapon-wrap green-glow">
+                <img src="assets/weapon_shennong.png" alt="神農尺" draggable="false" />
+              </div>
               <div class="card-info">
-                <div class="card-name">虎魄（魔刀）</div>
-                <div class="card-desc">預留擴充神兵欄位，更多天神兵與魔兵敬請期待。</div>
+                <div class="card-name">神農尺 <span class="tag-green">醫毒神兵</span></div>
+                <div class="card-desc">攻擊令敵人「劇毒」扣血並吸取回血，附主動「🌿神農回春」補HP！必殺技改為「逍遙無極」。</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-green">💚 補充HP＋主動回春</span>
+                  <span class="pill-poison">☠ 劇毒持續扣血</span>
+                  <span class="pill-gold">☯ 逍遙無極</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 玄天邪帝的雙持魔兵：星宿劫 + 疚瘋 -->
+          <div class="card-row hidden" id="weapons-xiedi">
+            <div class="select-card selected dual-card" data-weapon="dual_xiedi">
+              <div class="dual-weapon-imgs">
+                <img src="assets/weapon_xingxiu.png" alt="星宿劫" draggable="false" />
+                <img src="assets/weapon_jiufeng.png" alt="疚瘋" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">雙持魔兵：星宿劫（劍）＋ 疚瘋（刀） <span class="tag-purple">同時裝備</span></div>
+                <div class="card-desc">
+                  <strong>右手「星宿劫」</strong>：掌控時光，攻擊令敵人<strong>移動與出招減慢 55%</strong>。<br />
+                  <strong>左手「疚瘋」</strong>：發動<strong>精神攻擊</strong>，無視防禦並令敵人陷入「精神錯亂」！
+                </div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-gold">⏳ 星宿劫：時滯減速</span>
+                  <span class="pill-purple">🌀 疚瘋：精神攻擊</span>
+                  <span class="pill-crimson">⚡ 雙必殺：斷風雲／滅紅塵</span>
+                </div>
               </div>
             </div>
           </div>
@@ -117,25 +157,41 @@
 
     <!-- 畫面 3：選擇關卡 -->
     <section id="screen-stage" class="screen">
-      <div class="menu-bg"></div>
+      <div class="menu-bg" id="stage-menu-bg"></div>
       <div class="menu-header">
         <button id="btn-back-select" class="btn-ghost">← 返回選角</button>
-        <h2>選擇征戰關卡</h2>
+        <h2>選擇征戰地域（點選關卡）</h2>
         <div class="step-tag">步驟 2 / 2</div>
       </div>
-      <div class="stage-showcase">
-        <div class="stage-card selected" data-stage="senluo">
+      <div class="stage-grid">
+        <!-- 第一關：森羅絕域 -->
+        <div class="stage-card selected" id="card-stage-senluo" data-stage="senluo">
           <div class="stage-thumb">
             <img src="assets/bg_senluo.jpg" alt="森羅絕域" draggable="false" />
-            <span class="stage-diff">領主關卡</span>
+            <span class="stage-diff">第一關</span>
           </div>
           <div class="stage-body">
-            <h3>第一關：森羅絕域</h3>
-            <p class="stage-lore">隱蔽於陰森地下遺跡的魔窟，由天魔星使「凶閻王」坐鎮。旗下喜怒無常與十數妖將分佈四大據點，唯有逐一突破、直搗王座方能取勝！</p>
+            <h3>森羅絕域</h3>
+            <p class="stage-lore">陰森地下魔窟，天魔星使「凶閻王」率喜怒無常與八大妖兵把守五大據點。</p>
             <div class="stage-meta">
               <span><strong>領主 Boss：</strong>凶閻王（狼牙棒地面戰）</span>
-              <span><strong>守軍配置：</strong>步兵妖軍・突擊騎妖・遠程妖兵</span>
-              <span><strong>過關條件：</strong>探索據點並擊倒森羅王座的凶閻王</span>
+              <span><strong>守軍配置：</strong>喜怒無常・黑寡婦・虎妖・鷹妖等八妖</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二關：拜火山莊 -->
+        <div class="stage-card" id="card-stage-baihuo" data-stage="baihuo">
+          <div class="stage-thumb">
+            <img src="assets/bg_baihuo.jpg" alt="拜火山莊" draggable="false" />
+            <span class="stage-diff fire">第二關・煉獄</span>
+          </div>
+          <div class="stage-body">
+            <h3>拜火山莊</h3>
+            <p class="stage-lore">熔岩滾滾的火山魔城，天尊使「炎神」坐鎮烈焰聖壇，拜火教七大惡將四面圍殺！</p>
+            <div class="stage-meta fire">
+              <span><strong>領主 Boss：</strong>炎神（巨型鐮刀・焚天烈焰）</span>
+              <span><strong>守軍配置：</strong>毒紫微・惡貪狼・妖天空・凶破軍・辣天魁・陰驛馬・狠陀羅</span>
             </div>
           </div>
         </div>
@@ -154,14 +210,14 @@
         <!-- 左上：主角狀態 -->
         <div class="hud-hero">
           <div class="hero-avatar">
-            <img src="assets/portrait_wentian.png" alt="問天" draggable="false" />
+            <img id="hud-hero-avatar" src="assets/portrait_wentian.png" alt="主角" draggable="false" />
           </div>
           <div class="hero-bars">
             <div class="hero-name-row">
-              <span class="hero-label">南宮問天</span>
-              <span class="weapon-label">天晶</span>
-              <span id="sprint-badge" class="status-pill hidden">⚡高速衝刺</span>
-              <span id="musou-timer-badge" class="status-pill musou hidden">✦ 無雙 15.0s</span>
+              <span id="hud-hero-name" class="hero-label">南宮問天</span>
+              <span id="hud-weapon-label" class="weapon-label">天晶</span>
+              <span id="sprint-badge" class="status-pill hidden">⚡衝刺</span>
+              <span id="musou-timer-badge" class="status-pill musou hidden">✦ 15.0s</span>
             </div>
             <div class="hp-bar-wrap">
               <div id="hero-hp-fill" class="hp-fill"></div>
@@ -178,11 +234,11 @@
         <div class="hud-center">
           <div id="mission-pill" class="mission-pill">
             <span class="mission-dot">◆</span>
-            <span id="mission-text">掃蕩森羅絕域妖軍，前往東北方森羅王座挑戰凶閻王！</span>
+            <span id="mission-text">掃蕩妖軍，前往東北方挑戰關卡領主！</span>
           </div>
           <div id="boss-hud" class="boss-hud hidden">
             <div class="boss-title-row">
-              <span class="boss-name">凶閻王 — 領主</span>
+              <span id="hud-boss-name" class="boss-name">凶閻王 — 領主</span>
               <span id="boss-phase-tag" class="boss-phase">森羅絕域</span>
             </div>
             <div class="boss-hp-wrap">
@@ -192,31 +248,57 @@
           </div>
         </div>
 
-        <!-- 右上：小地圖與暫停按鈕 -->
+        <!-- 右上：小地圖 + 計數器 + 視野縮放調整 + 音效/暫停 -->
         <div class="hud-top-right">
-          <div class="minimap-wrap">
-            <canvas id="minimap-canvas" width="128" height="128"></canvas>
-            <div id="zone-name" class="zone-name">遺跡入口</div>
+          <div class="minimap-col">
+            <div class="minimap-wrap">
+              <canvas id="minimap-canvas" width="128" height="128"></canvas>
+              <div id="zone-name" class="zone-name">遺跡入口</div>
+            </div>
+            <div class="score-counter">
+              <div class="chain-box" id="chain-box">
+                <span id="chain-num" class="counter-num cyan">0</span>
+                <span class="counter-lbl">CHAIN</span>
+              </div>
+              <div class="ko-box">
+                <span id="ko-num" class="counter-num gold">0</span>
+                <span class="counter-lbl">K.O.</span>
+              </div>
+            </div>
           </div>
+
           <div class="top-mini-btns">
-            <button id="btn-mute" class="mini-icon-btn" title="音效開關">🔊</button>
             <button id="btn-pause" class="mini-icon-btn" title="暫停與存檔">⏸</button>
+            <button id="btn-mute" class="mini-icon-btn" title="音效開關">🔊</button>
+            <div class="zoom-controls" title="調整畫面視野縮放">
+              <button id="btn-zoom-out" class="mini-icon-btn zoom-step" aria-label="縮小畫面">－</button>
+              <button id="btn-zoom-reset" class="zoom-readout"><span id="zoom-lbl">自動</span></button>
+              <button id="btn-zoom-in" class="mini-icon-btn zoom-step" aria-label="放大畫面">＋</button>
+            </div>
           </div>
         </div>
 
         <!-- 戰鬥橫幅提示 -->
         <div id="battle-banner" class="battle-banner hidden">
           <div id="banner-title" class="banner-title">領主降臨</div>
-          <div id="banner-sub" class="banner-sub">凶閻王現身於森羅王座！</div>
+          <div id="banner-sub" class="banner-sub">關卡 Boss 現身！</div>
         </div>
 
-        <!-- 左下：活力粉道具 + 虛擬搖桿 -->
+        <!-- 左下：道具／神農尺專屬回春技 + 虛擬搖桿 -->
         <div class="touch-left">
-          <button id="btn-heal" class="item-btn">
-            <span class="item-icon">🧪</span>
-            <span class="item-txt">活力粉</span>
-            <span id="heal-count" class="item-count">×5</span>
-          </button>
+          <div class="left-item-row">
+            <button id="btn-heal" class="item-btn">
+              <span class="item-icon">🧪</span>
+              <span class="item-txt">活力粉</span>
+              <span id="heal-count" class="item-count">×5</span>
+            </button>
+            <!-- 僅裝備「神農尺」時顯示的主動回血＋毒震技 -->
+            <button id="btn-shennong-heal" class="item-btn shennong-btn hidden">
+              <span class="item-icon">🌿</span>
+              <span class="item-txt">神農回春</span>
+              <span id="sn-heal-cd" class="item-count">就緒</span>
+            </button>
+          </div>
           <div id="joystick-zone" class="joystick-zone">
             <div class="joystick-base">
               <div class="joy-dir up">▲</div>
@@ -228,34 +310,32 @@
           </div>
         </div>
 
-        <!-- 右下：CHAIN / K.O. 計數器 + 多點觸控動作鍵 -->
+        <!-- 右下：連技提示 + 多點觸控動作鍵（支援玄天邪帝雙必殺技） -->
         <div class="touch-right">
-          <div class="score-counter">
-            <div class="chain-box" id="chain-box">
-              <span id="chain-num" class="counter-num cyan">0</span>
-              <span class="counter-lbl">CHAIN</span>
-            </div>
-            <div class="ko-box">
-              <span id="ko-num" class="counter-num gold">0</span>
-              <span class="counter-lbl">K.O.</span>
-            </div>
-          </div>
-
           <div id="combo-hint" class="combo-hint">連技：輕 → 輕 → 重</div>
 
           <div class="action-pad">
-            <button id="btn-musou" class="ctrl-btn btn-musou" data-action="musou">
-              <span class="btn-icon">⚡</span>
-              <span class="btn-lbl">必殺技</span>
+            <!-- 必殺技 1（問天：天晶劍訣/逍遙無極；邪帝：紛紛擾擾斷風雲） -->
+            <button id="btn-musou" class="ctrl-btn btn-musou" data-action="musou1">
+              <span class="btn-icon" id="musou1-icon">⚡</span>
+              <span class="btn-lbl" id="musou1-lbl">必殺技</span>
               <span id="musou-ready-ring" class="ready-ring hidden"></span>
             </button>
+
+            <!-- 必殺技 2（僅玄天邪帝顯示：蕭蕭殺殺滅紅塵） -->
+            <button id="btn-musou2" class="ctrl-btn btn-musou2 hidden" data-action="musou2">
+              <span class="btn-icon">🌀</span>
+              <span class="btn-lbl">滅紅塵</span>
+              <span id="musou2-ready-ring" class="ready-ring hidden"></span>
+            </button>
+
             <button id="btn-heavy" class="ctrl-btn btn-heavy" data-action="heavy">
               <span class="btn-icon">💥</span>
-              <span class="btn-lbl">重攻擊</span>
+              <span class="btn-lbl" id="heavy-lbl">重攻擊</span>
             </button>
             <button id="btn-light" class="ctrl-btn btn-light" data-action="light">
               <span class="btn-icon">⚔</span>
-              <span class="btn-lbl">輕攻擊</span>
+              <span class="btn-lbl" id="light-lbl">輕攻擊</span>
             </button>
             <button id="btn-jump" class="ctrl-btn btn-jump" data-action="jump">
               <span class="btn-icon">⤴</span>
@@ -288,8 +368,8 @@
       <div id="result-modal" class="overlay hidden">
         <div class="modal-card result-card">
           <div id="result-badge" class="result-badge">大獲全勝</div>
-          <h2 id="result-title">森羅絕域・制霸！</h2>
-          <p id="result-desc" class="modal-sub">凶閻王已被天晶正氣擊潰！</p>
+          <h2 id="result-title">關卡制霸！</h2>
+          <p id="result-desc" class="modal-sub">領主已被擊潰！</p>
           <div class="result-grid">
             <div class="res-box"><span>總擊破數</span><strong id="res-ko">0</strong></div>
             <div class="res-box"><span>最高連擊</span><strong id="res-chain">0</strong></div>
@@ -297,6 +377,7 @@
             <div class="res-box"><span>綜合評價</span><strong id="res-rank" class="gold">S</strong></div>
           </div>
           <div class="modal-actions">
+            <button id="btn-next-stage" class="btn-cyan hidden">🔥 挑戰下一關：拜火山莊</button>
             <button id="btn-play-again" class="btn-primary">再戰一次</button>
             <button id="btn-result-title" class="btn-secondary">返回封面</button>
           </div>
