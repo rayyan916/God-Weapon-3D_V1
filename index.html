@@ -16,7 +16,7 @@
       <div class="rotate-card">
         <div class="rotate-icon">📱↻</div>
         <h2>請橫置手機／平板遊玩</h2>
-        <p>《神兵玄奇無雙》採用橫向無雙戰鬥操作，橫置裝置可獲得最佳多點觸控與視野體驗。</p>
+        <p>《神兵玄奇無雙》採用橫向無雙戰鬥操作，橫置裝置將自動縮小畫面以呈現完整角色與森羅絕域環境。</p>
         <button id="btn-dismiss-rotate" class="btn-secondary">仍要繼續</button>
       </div>
     </div>
@@ -31,7 +31,7 @@
         <img src="assets/weapon_tianjing.png" alt="天晶" class="title-weapon" draggable="false" />
       </div>
       <div class="title-content">
-        <div class="title-badge">3D 無雙動作 RPG・HTML5 橫向手機版</div>
+        <div class="title-badge">3D 無雙動作 RPG・HTML5 橫向手機響應版</div>
         <h1 class="game-logo">神兵玄奇<span>無雙</span></h1>
         <p class="game-subtitle">第一篇章・勇闖森羅絕域</p>
         <div class="title-actions">
@@ -40,7 +40,7 @@
         </div>
         <div id="save-preview" class="save-preview hidden"></div>
         <div class="title-hints">
-          支援 iPhone / iPad 多點觸控防誤縮放 ｜ 電腦鍵盤：WASD移動・Space二段跳・J輕攻・K重攻・L擋格・U必殺
+          自動響應手機橫屏廣角縮放 ｜ iPhone / iPad 多點觸控防誤放大 ｜ 電腦：WASD・Space二段跳・J輕・K重・L擋・U必殺
         </div>
       </div>
     </section>
@@ -160,8 +160,8 @@
             <div class="hero-name-row">
               <span class="hero-label">南宮問天</span>
               <span class="weapon-label">天晶</span>
-              <span id="sprint-badge" class="status-pill hidden">⚡高速衝刺</span>
-              <span id="musou-timer-badge" class="status-pill musou hidden">✦ 無雙 15.0s</span>
+              <span id="sprint-badge" class="status-pill hidden">⚡衝刺</span>
+              <span id="musou-timer-badge" class="status-pill musou hidden">✦ 15.0s</span>
             </div>
             <div class="hp-bar-wrap">
               <div id="hero-hp-fill" class="hp-fill"></div>
@@ -192,15 +192,34 @@
           </div>
         </div>
 
-        <!-- 右上：小地圖與暫停按鈕 -->
+        <!-- 右上：小地圖 + 視野縮放調整 + 音效/暫停 -->
         <div class="hud-top-right">
-          <div class="minimap-wrap">
-            <canvas id="minimap-canvas" width="128" height="128"></canvas>
-            <div id="zone-name" class="zone-name">遺跡入口</div>
+          <div class="minimap-col">
+            <div class="minimap-wrap">
+              <canvas id="minimap-canvas" width="128" height="128"></canvas>
+              <div id="zone-name" class="zone-name">遺跡入口</div>
+            </div>
+            <!-- 精巧的 CHAIN / K.O. 移至小地圖下方，釋放右下戰場空間 -->
+            <div class="score-counter">
+              <div class="chain-box" id="chain-box">
+                <span id="chain-num" class="counter-num cyan">0</span>
+                <span class="counter-lbl">CHAIN</span>
+              </div>
+              <div class="ko-box">
+                <span id="ko-num" class="counter-num gold">0</span>
+                <span class="counter-lbl">K.O.</span>
+              </div>
+            </div>
           </div>
+
           <div class="top-mini-btns">
-            <button id="btn-mute" class="mini-icon-btn" title="音效開關">🔊</button>
             <button id="btn-pause" class="mini-icon-btn" title="暫停與存檔">⏸</button>
+            <button id="btn-mute" class="mini-icon-btn" title="音效開關">🔊</button>
+            <div class="zoom-controls" title="調整畫面視野縮放">
+              <button id="btn-zoom-out" class="mini-icon-btn zoom-step" aria-label="縮小畫面">－</button>
+              <button id="btn-zoom-reset" class="zoom-readout"><span id="zoom-lbl">自動</span></button>
+              <button id="btn-zoom-in" class="mini-icon-btn zoom-step" aria-label="放大畫面">＋</button>
+            </div>
           </div>
         </div>
 
@@ -228,19 +247,8 @@
           </div>
         </div>
 
-        <!-- 右下：CHAIN / K.O. 計數器 + 多點觸控動作鍵 -->
+        <!-- 右下：連技提示 + 多點觸控動作鍵 -->
         <div class="touch-right">
-          <div class="score-counter">
-            <div class="chain-box" id="chain-box">
-              <span id="chain-num" class="counter-num cyan">0</span>
-              <span class="counter-lbl">CHAIN</span>
-            </div>
-            <div class="ko-box">
-              <span id="ko-num" class="counter-num gold">0</span>
-              <span class="counter-lbl">K.O.</span>
-            </div>
-          </div>
-
           <div id="combo-hint" class="combo-hint">連技：輕 → 輕 → 重</div>
 
           <div class="action-pad">
