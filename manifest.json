@@ -1,0 +1,22 @@
+{
+  "name": "神兵玄奇無雙",
+  "short_name": "神兵無雙",
+  "description": "HTML5 橫向無雙動作 RPG — 四俠七兵・三域無雙版",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0f16",
+  "theme_color": "#0a0f16",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
