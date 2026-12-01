@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0a0f16" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <title>神兵玄奇無雙 v6 — 雙俠四兵・全螢幕無雙版</title>
+  <title>神兵玄奇無雙 v8 — 七俠十一兵・三域無雙版</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -37,9 +37,9 @@
         <img src="assets/portrait_xiedi.png" alt="玄天邪帝" class="title-xiedi" draggable="false" />
       </div>
       <div class="title-content">
-        <div class="title-badge">3D 無雙動作 RPG・HTML5 橫向全螢幕版 v6</div>
+        <div class="title-badge">3D 無雙動作 RPG・HTML5 橫向全螢幕版 v8</div>
         <h1 class="game-logo">神兵玄奇<span>無雙</span></h1>
-        <p class="game-subtitle">森羅絕域 × 拜火山莊・雙俠四兵激戰</p>
+        <p class="game-subtitle">森羅絕域 × 拜火山莊 × 蠻荒・七俠十一兵無雙激戰</p>
         <div class="title-actions">
           <button id="btn-start-new" class="btn-primary pulse">開始遊戲</button>
           <button id="btn-load-save" class="btn-secondary hidden">讀取進度</button>
@@ -63,7 +63,7 @@
         <!-- 角色區 -->
         <div class="select-panel">
           <h3 class="panel-title">出戰俠客（點選切換）</h3>
-          <div class="card-row hero-grid-4">
+          <div class="card-row hero-grid-all">
             <div class="select-card selected" id="card-hero-wentian" data-hero="wentian">
               <div class="card-img-wrap">
                 <img src="assets/portrait_wentian.png" alt="南宮問天" draggable="false" />
@@ -116,6 +116,48 @@
                 <div class="stat-bars">
                   <div class="stat-line"><span>破壞</span><div class="bar violet"><i style="width:99%"></i></div></div>
                   <div class="stat-line"><span>距離</span><div class="bar violet"><i style="width:97%"></i></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="select-card" id="card-hero-tiexin" data-hero="tiexin">
+              <div class="card-img-wrap">
+                <img src="assets/portrait_tiexin.png" alt="南宮鐵心" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">南宮鐵心 <span class="tag-magenta">劍皇異魔</span></div>
+                <div class="card-desc">手持魔劍「無妄」，極速破防連斬，必殺「鋒芒傲世」！</div>
+                <div class="stat-bars">
+                  <div class="stat-line"><span>身法</span><div class="bar magenta"><i style="width:98%"></i></div></div>
+                  <div class="stat-line"><span>破防</span><div class="bar magenta"><i style="width:96%"></i></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="select-card" id="card-hero-wuyong" data-hero="wuyong">
+              <div class="card-img-wrap">
+                <img src="assets/portrait_wuyong.png" alt="武勇" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">武勇 <span class="tag-crimson">超神戰將</span></div>
+                <div class="card-desc">可任選「噬魂」、「恨魂（地脈・力限）」或烈焰魔刀「帝恨」！</div>
+                <div class="stat-bars">
+                  <div class="stat-line"><span>武力</span><div class="bar crimson"><i style="width:98%"></i></div></div>
+                  <div class="stat-line"><span>霸體</span><div class="bar crimson"><i style="width:96%"></i></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="select-card" id="card-hero-taiping" data-hero="taiping">
+              <div class="card-img-wrap">
+                <img src="assets/portrait_taiping.png" alt="南宮太平" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">南宮太平 <span class="tag-gold">天魔少主</span></div>
+                <div class="card-desc">集問天與邪帝之大成！可選「天晶」、「星宿劫＋疚瘋」或「十全魔兵」！</div>
+                <div class="stat-bars">
+                  <div class="stat-line"><span>全能</span><div class="bar"><i style="width:99%"></i></div></div>
+                  <div class="stat-line"><span>異能</span><div class="bar purple"><i style="width:99%"></i></div></div>
                 </div>
               </div>
             </div>
@@ -227,6 +269,116 @@
                   <span class="pill-purple">⛓ 三節棍超長距離</span>
                   <span class="pill-green">⚡ 命中快吸無雙</span>
                   <span class="pill-rainbow">🌈 三界滅絕</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 南宮鐵心的兵器：無妄 -->
+          <div class="card-row hidden" id="weapons-tiexin">
+            <div class="select-card selected dual-card" id="card-wpn-wuwang" data-weapon="wuwang">
+              <div class="card-img-wrap weapon-wrap magenta-glow">
+                <img src="assets/weapon_wuwang.png" alt="無妄" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">無妄（魔劍） <span class="tag-magenta">破防暴擊</span></div>
+                <div class="card-desc">
+                  攻速極快、無視格擋高暴擊！必殺技<strong>「鋒芒傲世」</strong>釋放紫白放射劍芒橫掃貫穿全場 15 秒。
+                </div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-purple">⚔ 無視格擋破防</span>
+                  <span class="pill-gold">✦ 鋒芒傲世</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 武勇的兵器清單：噬魂 / 恨魂 / 帝恨 -->
+          <div class="card-row weapon-grid-3 hidden" id="weapons-wuyong">
+            <div class="select-card selected" id="card-wpn-wy-shihun" data-weapon="shihun">
+              <div class="card-img-wrap weapon-wrap violet-glow">
+                <img src="assets/weapon_shihun.png" alt="噬魂" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">噬魂 <span class="tag-violet">長棍／三節棍</span></div>
+                <div class="card-desc">重攻展開三節棍超長距離＋快吸無雙！必殺技「一人之下」。</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-purple">⛓ 三節棍長距</span>
+                  <span class="pill-orange">💥 一人之下</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="select-card" id="card-wpn-henhun" data-weapon="henhun">
+              <div class="card-img-wrap weapon-wrap crimson-glow">
+                <img src="assets/weapon_henhun.png" alt="恨魂" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">恨魂 <span class="tag-crimson">超神兵巨鐮</span></div>
+                <div class="card-desc">超大範圍重擊破防！必殺技「地脈・力限」轟出七彩地脈渦流巨鑽。</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-orange">🌀 大範圍破防</span>
+                  <span class="pill-rainbow">🌈 地脈・力限</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="select-card" id="card-wpn-dihen" data-weapon="dihen">
+              <div class="card-img-wrap weapon-wrap orange-glow">
+                <img src="assets/weapon_dihen.png" alt="帝恨" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">帝恨（魔刀） <span class="tag-orange">火燒異能</span></div>
+                <div class="card-desc">所有攻擊附帶「🔥火燒灼燒」持續扣血！必殺技「一人之下（烈焰）」。</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-orange">🔥 灼燒持續扣血</span>
+                  <span class="pill-gold">💥 一人之下</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 南宮太平的兵器清單：天晶 / 星宿劫+疚瘋 / 十全魔兵 -->
+          <div class="card-row weapon-grid-3 hidden" id="weapons-taiping">
+            <div class="select-card selected" id="card-wpn-tp-tianjing" data-weapon="tianjing">
+              <div class="card-img-wrap weapon-wrap">
+                <img src="assets/weapon_tianjing.png" alt="天晶" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">天晶 <span class="tag-cyan">天神兵</span></div>
+                <div class="card-desc">高威力破防斬擊！必殺技「光耀眾生」青金劍氣狂斬 15 秒。</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-cyan">⚔ 聖劍破防</span>
+                  <span class="pill-gold">⚡ 光耀眾生</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="select-card" id="card-wpn-tp-dual" data-weapon="dual_xiedi">
+              <div class="dual-weapon-imgs compact-dual">
+                <img src="assets/weapon_xingxiu.png" alt="星宿劫" draggable="false" />
+                <img src="assets/weapon_jiufeng.png" alt="疚瘋" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">星宿劫＋疚瘋 <span class="tag-purple">雙持雙必殺</span></div>
+                <div class="card-desc">減速＋精神攻擊兼備，獨享雙必殺「斷風雲」與「滅紅塵」！</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-gold">⏳ 減速</span>
+                  <span class="pill-purple">🌀 精神</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="select-card" id="card-wpn-shiquan" data-weapon="shiquan">
+              <div class="card-img-wrap weapon-wrap violet-glow">
+                <img src="assets/weapon_shiquan.png" alt="十全魔兵" draggable="false" />
+              </div>
+              <div class="card-info">
+                <div class="card-name">十全魔兵 <span class="tag-violet">十珠全異能</span></div>
+                <div class="card-desc">集十珠之力，攻擊觸發毒／緩／燒／瘋！必殺技「魔無神」十珠轟炸。</div>
+                <div class="wpn-skill-tags">
+                  <span class="pill-rainbow">🔮 十珠全異能</span>
+                  <span class="pill-purple">👁 魔無神</span>
                 </div>
               </div>
             </div>

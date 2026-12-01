@@ -1267,3 +1267,104 @@ body.compact-hud .combo-hint {
   .stage-card .stage-thumb { height: 74px; }
   .stage-card .stage-lore { display: none; }
 }
+
+
+/* ================= v8 七俠十一兵 擴充樣式 ================= */
+.hero-grid-all {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 54vh;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+}
+.hero-grid-all .select-card {
+  min-width: 0;
+  padding: 7px 9px;
+}
+.hero-grid-all .card-img-wrap {
+  width: 60px;
+  height: 82px;
+  flex-shrink: 0;
+}
+.weapon-grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.weapon-grid-3 .select-card {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 7px;
+  min-width: 0;
+}
+.weapon-grid-3 .card-img-wrap,
+.weapon-grid-3 .compact-dual {
+  width: 72px;
+  height: 76px;
+  margin: 0 auto 4px;
+}
+.compact-dual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.compact-dual img {
+  max-height: 72px;
+  max-width: 34px;
+  object-fit: contain;
+}
+.tag-magenta {
+  background: rgba(232, 68, 255, 0.24);
+  color: #f6a6ff;
+  border: 1px solid rgba(238, 102, 255, 0.5);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+}
+.tag-crimson {
+  background: rgba(255, 62, 62, 0.24);
+  color: #ff9988;
+  border: 1px solid rgba(255, 92, 72, 0.5);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+}
+.bar.magenta i { background: linear-gradient(90deg, #b833ff, #ff8ce6); }
+.bar.crimson i { background: linear-gradient(90deg, #e82c2c, #ffaa33); }
+
+.weapon-wrap.magenta-glow { background: radial-gradient(circle, rgba(224, 72, 255, 0.28), rgba(10, 16, 24, 0.6)); }
+.weapon-wrap.crimson-glow { background: radial-gradient(circle, rgba(255, 68, 48, 0.28), rgba(10, 16, 24, 0.6)); }
+
+.weapon-label.magenta { background: rgba(224, 72, 255, 0.28); color: #f6b3ff; border-color: rgba(236, 110, 255, 0.55); }
+.weapon-label.crimson { background: rgba(255, 68, 48, 0.28); color: #ffa699; border-color: rgba(255, 96, 72, 0.55); }
+
+.btn-musou.wuwang-theme.ready {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #d946ff 55%, #4a1275);
+  border-color: #f6b3ff;
+}
+.btn-musou.wuyong-theme.ready {
+  background: radial-gradient(circle at 30% 30%, #ffe680, #ff4522 58%, #7a1008);
+  border-color: #ffd966;
+}
+.btn-musou.henhun-theme.ready {
+  background: conic-gradient(from 45deg, #38e8ff, #ffd966, #ff5e3a, #45f08b, #b56bff, #38e8ff);
+  border-color: #ffe066;
+}
+.btn-musou.shiquan-theme.ready {
+  background: radial-gradient(circle at 30% 30%, #e066ff, #4c1182 62%, #130421);
+  border-color: #ffd966;
+}
+
+@media (max-height: 480px) {
+  .hero-grid-all { max-height: 48vh; gap: 5px; }
+  .hero-grid-all .card-img-wrap { width: 44px; height: 58px; }
+  .hero-grid-all .card-desc { display: none; }
+  .weapon-grid-3 .card-desc { display: none; }
+  .weapon-grid-3 .card-img-wrap,
+  .weapon-grid-3 .compact-dual { width: 52px; height: 54px; }
+}
